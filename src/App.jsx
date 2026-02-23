@@ -2,11 +2,11 @@ import './App.css';
 import { useState } from "react"
 // data
 import News from './data/news.json';
-import navItemsData from './data/navItems.json';
+import navItemsData from "./data/sections.json"
 // components
-import AppNav from './components/AppNav/AppNav.js';
-import ArticleTeaser from './components/ArticleTeaser/ArticleTeaser.js'
-import Article from './components/Article/Article.js'
+import AppNav from "./components/AppNav/AppNav.jsx"
+import ArticleTeaser from "./components/ArticleTeaser/ArticleTeaser.jsx"
+import Article from "./components/Article/Article.jsx"
 
 // seed values
 const randomArticleIndex = Math.floor(Math.random() * News.length);
@@ -20,7 +20,9 @@ function App() {
     title: randomArticle.title,
     abstract: randomArticle.abstract,
     byline: randomArticle.byline,
-    image: randomArticle.multimedia.length ? randomArticle.multimedia[0].url : null,
+    author: randomArticle.author,
+    url: randomArticle.url,
+    image: randomArticle.multimedia ? randomArticle.multimedia[0].url : null,
     created_date: randomArticle.created_date
   })
 
@@ -47,6 +49,7 @@ function App() {
       />
       <h1>Article Component</h1>
       <hr />
+      {console.log({...article})}
       <Article {...article} />
     </div>
   );
